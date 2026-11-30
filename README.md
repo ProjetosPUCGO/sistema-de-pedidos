@@ -7,7 +7,7 @@ Trabalho da disciplina de Programação Orientada a Objetos: implementação em 
 | Nome | Matrícula |
 |------|-----------|
 | Maria Fernanda Peres Gonçalves | _preencher_ |
-| Arthur Ribeiro | _preencher_ |
+| Arthur Ribeiro | 20261012001353 |
 | Gustavo Silveira | 20261012000012 |
 
 ## Requisitos
