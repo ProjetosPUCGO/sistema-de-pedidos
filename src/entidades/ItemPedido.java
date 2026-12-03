@@ -81,7 +81,7 @@ public class ItemPedido implements Imprimivel {
     @Override
     public String imprimir() {
         return produto.getNome()
-                + " | Quantidaded: " + quantidade
+                + " | Quantidade: " + quantidade
                 + " | Preço: R$ " + String.format("%.2f", preco)
                 + " | Desconto: R$ " + String.format("%.2f", desconto)
                 + " | Subtotal: R$ " + String.format("%.2f", getSubtotal());
