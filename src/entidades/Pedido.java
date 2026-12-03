@@ -120,21 +120,31 @@ public class Pedido implements Imprimivel {
     O resumo é montado a partir de imprimir() de cada parte, usando Imprimivel como tipo,
     para que Pedido não conheça a formatação das outras classes.
      */
+
+
+    // COMENTAR SOBRE ESSE NOVO METODO
     @Override
     public String imprimir() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Pedido nº ").append(id).append("\n");
-        sb.append("Data: ").append(instante.format(fmt)).append("\n");
-        sb.append("Cliente: ").append(cliente.getNome()).append("\n");
-        sb.append("Itens:\n");
-        for (Imprimivel item : itens) {
-            sb.append("  ").append(item.imprimir()).append("\n");
-        }
-        sb.append("Total: R$ ").append(String.format("%.2f", getTotal())).append("\n");
-        Imprimivel pag = pagamento;
-        sb.append(pag == null ? "Pagamento: não definido" : pag.imprimir()).append("\n");
-        sb.append("Entrega: ").append(enderecoDeEntrega);
-        return sb.toString();
+            sb.append("Pedido n°: ").append(id).append("\n");
+            sb.append("Data: ").append(instante.format(fmt)).append("\n");
+            sb.append("Cliente: ").append(cliente.getNome()).append("\n");
+            sb.append("Itens: ").append("\n");
+            for (Imprimivel item : itens) {
+                sb.append(" ").append(item.imprimir()).append("\n");
+            }
+            sb.append("Total: R$ ").append(String.format("%.2f", getTotal())).append("\n");
+
+            if (pagamento == null) {
+                sb.append("Pagamento não definido.").append("\n");
+            } else {
+                sb.append(pagamento.imprimir()).append("\n");
+
+                sb.append("Valor final: R$ ").append(String.format("%.2f", pagamento.calcularValorFinal(getTotal()))).append("\n");
+            }
+            sb.append("Endereço: ").append(enderecoDeEntrega).append("\n");
+
+            return sb.toString();
     }
 
     @Override

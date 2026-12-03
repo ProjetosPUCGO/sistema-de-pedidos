@@ -94,6 +94,7 @@ public class Programa {
         System.out.println();
 
         System.out.println("Faturamento esperado: R$ " + pagamentoBoleto.calcularValorFinal(pedido2.getTotal()));
+
     }
 
 }
