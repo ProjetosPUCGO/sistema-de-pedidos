@@ -40,6 +40,14 @@ public class Pedido implements Imprimivel {
         if (!cliente.equals(enderecoDeEntrega.getCliente())) {
             throw new RegraDeNegocioException("O endereço de entrega não pertence ao cliente do pedido.");
         }
+
+        if (cliente.getTelefones().isEmpty()) {
+            throw new RegraDeNegocioException("O cliente não pode ficar sem telefone.");
+        }
+
+        if (cliente.getEnderecos().isEmpty()) {
+            throw new RegraDeNegocioException("O cliente não pode ficar sem endereço.");
+        }
         this.cliente = cliente;
         this.enderecoDeEntrega = enderecoDeEntrega;
         this.instante = LocalDateTime.now();
@@ -73,6 +81,9 @@ public class Pedido implements Imprimivel {
     e depois associado aqui. A verificação garante que os dois lados fiquem consistentes.
      */
     public void setPagamento(Pagamento pagamento) {
+        if (pagamento != null && this.pagamento != pagamento) {
+            throw new RegraDeNegocioException("Esse pedido já tem um pagamento.");
+        }
         if (pagamento == null) {
             throw new RegraDeNegocioException("O pagamento não pode ser nulo.");
         }
@@ -94,6 +105,10 @@ public class Pedido implements Imprimivel {
     public void adicionarItem(Produto produto, Integer quantidade, Double desconto) {
         if (produto == null) {
             throw new RegraDeNegocioException("O produto não pode ser nulo.");
+        }
+
+        if (desconto == null || desconto < 0 || desconto > produto.getPreco()) {
+            throw new RegraDeNegocioException("O desconto deve estar entre zero e o preço do produto.");
         }
         if (quantidade == null || quantidade < 1) {
             throw new RegraDeNegocioException("A quantidade deve ser maior ou igual a 1.");
@@ -125,25 +140,29 @@ public class Pedido implements Imprimivel {
     // COMENTAR SOBRE ESSE NOVO METODO
     @Override
     public String imprimir() {
+
+        if(itens.isEmpty()) {
+            throw new RegraDeNegocioException("O pedido deve ter pelo menos um item.");
+        }
+
+        if (pagamento == null) {
+            throw new RegraDeNegocioException("O pedido deve ter um pagamento.");
+        }
         StringBuilder sb = new StringBuilder();
-            sb.append("Pedido n°: ").append(id).append("\n");
-            sb.append("Data: ").append(instante.format(fmt)).append("\n");
-            sb.append("Cliente: ").append(cliente.getNome()).append("\n");
-            sb.append("Itens: ").append("\n");
+        sb.append("Pedido n°: ").append(id).append("\n");
+        sb.append("Data: ").append(instante.format(fmt)).append("\n");
+        sb.append("Cliente: ").append(cliente.getNome()).append("\n");
+        sb.append("Itens: ").append("\n");
             for (Imprimivel item : itens) {
                 sb.append(" ").append(item.imprimir()).append("\n");
             }
             sb.append("Total: R$ ").append(String.format("%.2f", getTotal())).append("\n");
 
-            if (pagamento == null) {
-                sb.append("Pagamento não definido.").append("\n");
-            } else {
-                sb.append(pagamento.imprimir()).append("\n");
+            sb.append(pagamento.imprimir()).append("\n");
 
-                sb.append("Valor final: R$ ").append(String.format("%.2f", pagamento.calcularValorFinal(getTotal()))).append("\n");
-            }
+            sb.append("Valor final: R$ ").append(String.format("%.2f", pagamento.calcularValorFinal(getTotal()))).append("\n");
+
             sb.append("Endereço: ").append(enderecoDeEntrega).append("\n");
-
             return sb.toString();
     }
 

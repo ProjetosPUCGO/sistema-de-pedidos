@@ -1,10 +1,25 @@
 package aplicacao;
 
 import entidades.*;
+import entidades.enums.EstadoPagamento;
 import entidades.enums.TipoCliente;
 import exception.RegraDeNegocioException;
 
+import java.util.List;
+
 public class Programa {
+    private static double calcularFaturamento(List<Pedido> pedidos) {
+        double faturamento = 0.0;
+
+        for (Pedido pedido : pedidos) {
+            Pagamento pagamento = pedido.getPagamento();
+
+            if (pagamento != null && pagamento.getEstado() == EstadoPagamento.QUITADO) {
+                faturamento += pagamento.calcularValorFinal(pedido.getTotal());
+            }
+        }
+        return faturamento;
+    }
     public static void main(String[] args) {
         Estado estadoGo = new Estado("Goiás");
         Cidade goiania = estadoGo.adicionarCidade("Goiânia");
@@ -36,6 +51,7 @@ public class Programa {
         Pedido pedido2 = new Pedido(lojaXyz, enderecoLoja);
         pedido2.adicionarItem(javaIniciantes, 10, 20.0);
 
+
         PagamentoComCartao pagamentoCartao =
                 new PagamentoComCartao(pedido1, 6);
         pedido1.setPagamento(pagamentoCartao);
@@ -43,7 +59,12 @@ public class Programa {
         PagamentoComBoleto pagamentoBoleto =
                 new PagamentoComBoleto(pedido2, "10/12/2026 00:00:00");
         pedido2.setPagamento(pagamentoBoleto);
+
         pagamentoBoleto.alterarEstadoParaQuitado();
+
+
+        List<Pedido> pedidos = List.of(pedido1, pedido2);
+        double faturamentos = calcularFaturamento(pedidos);
 
         try {
             new Cliente("Maria", "teste@gmail.com", "712591",TipoCliente.PESSOA_FISICA);
@@ -91,9 +112,7 @@ public class Programa {
             System.out.println(pedido.imprimir());
         }
 
-        System.out.println();
-
-        System.out.println("Faturamento esperado: R$ " + pagamentoBoleto.calcularValorFinal(pedido2.getTotal()));
+        System.out.println("Faturamento: R$ " + String.format("%.2f", faturamentos));
 
     }
 

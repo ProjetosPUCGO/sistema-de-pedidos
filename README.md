@@ -233,19 +233,72 @@ As seguintes operações devem lançar `RegraDeNegocioException`, com suas mensa
 
 ## Saída real do programa
 
-Após executar o cenário, substituir o conteúdo abaixo pela saída efetivamente produzida:
-
 ```text
-PENDENTE: inserir a saída real da execução de aplicacao.Programa.
+Erro: Não pode haver o mesmo CPF ou CNPJ!
+Erro: O endereço de entrega não pertence ao cliente do pedido.
+Erro: A quantidade deve ser maior ou igual a 1.
+Erro: A quantidade de parcelas precisa ser entre 1 até 12 meses!
+
+Total do pedido 1: R$ 3710.0
+Valor final do pedido 1: R$ 4155.2
+Total do pedido 2: R$ 1000.0
+Valor final do pedido 2: R$ 950.0
+
+Pedido n°: 1
+Data: 03/12/2026 15:12:08
+Cliente: Maria
+Itens: 
+ Notebook | Quantidade: 1 | Preço: R$ 3500,00 | Desconto: R$ 0,00 | Subtotal: R$ 3500,00
+ Mouse | Quantidade: 3 | Preço: R$ 80,00 | Desconto: R$ 10,00 | Subtotal: R$ 210,00
+Total: R$ 3710,00
+Pagamento com cartão:
+Id: 1
+Estado: PENDENTE
+Número de parcelas: 6
+Valor final: R$ 4155,20
+Endereço: Avenida, nº 6161, Periferia - Novo Mundo - CEP 74611010 - Anápolis/Goiás
+
+
+Pedido n°: 2
+Data: 03/12/2026 15:12:08
+Cliente: Loja XYZ
+Itens: 
+ Java para Iniciantes | Quantidade: 10 | Preço: R$ 120,00 | Desconto: R$ 20,00 | Subtotal: R$ 1000,00
+Total: R$ 1000,00
+Pagamento com boleto: 
+Id: 2
+Estado: QUITADO
+Data de vencimento: 10/12/2026 00:00:00
+Data de pagamento: 03/12/2026 15:12:08
+Valor final: R$ 950,00
+Endereço: Logradouro, nº 32 - Favela da Rocinha - CEP 74610199 - Goiânia/Goiás
+
+
+Pedidos de Maria:
+Pedido n°: 1
+Data: 03/12/2026 15:12:08
+Cliente: Maria
+Itens: 
+ Notebook | Quantidade: 1 | Preço: R$ 3500,00 | Desconto: R$ 0,00 | Subtotal: R$ 3500,00
+ Mouse | Quantidade: 3 | Preço: R$ 80,00 | Desconto: R$ 10,00 | Subtotal: R$ 210,00
+Total: R$ 3710,00
+Pagamento com cartão:
+Id: 1
+Estado: PENDENTE
+Número de parcelas: 6
+Valor final: R$ 4155,20
+Endereço: Avenida, nº 6161, Periferia - Novo Mundo - CEP 74611010 - Anápolis/Goiás
+
+
+Faturamento: R$ 950,00
+
 ```
 
 ## Contribuições dos integrantes
 
-Preencher com as atividades efetivamente realizadas por cada integrante:
-
-- **Maria Fernanda Peres Gonçalves:** a preencher.
-- **Arthur Ribeiro:** a preencher.
-- **Gustavo Silveira:** a preencher.
+- **Maria Fernanda Peres Gonçalves:** Foi responsável pela criação da classe Pedido, Produto, ItemPedido.
+- **Arthur Ribeiro:** Foi responsável pela criação da classe Cliente, Telefone, Endereco.
+- **Gustavo Silveira:** Foi responsável pela criação da classe Categoria, Pagamento, PagamentoComBoleto, PagamentoComCartao, Estado, Cidade e o Programa, que é a classe principal.
 
 ## Entregas
 
