@@ -29,18 +29,28 @@ public class Cliente {
 
     private static Integer proxOid = 1;
 
+    private static final List<Cliente> clientesCadastrados = new ArrayList<>();
+
     public Cliente(String nome, String email, String cpfOuCnpj, TipoCliente tipo) {
         setNome(nome);
         setEmail(email);
         if (cpfOuCnpj == null || cpfOuCnpj.isBlank()) {
             throw new RegraDeNegocioException("O CPF/CNPJ não pode ser nulo ou em branco!");
         }
+
+        for (Cliente clientes : clientesCadastrados) {
+            if (clientes.getCpfOuCnpj().equals(cpfOuCnpj)) {
+                throw new RegraDeNegocioException("Não pode haver o mesmo CPF ou CNPJ!");
+            }
+        }
+
         if (tipo == null) {
             throw new RegraDeNegocioException("O tipo do cliente não pode ser nulo!");
         }
         this.cpfOuCnpj = cpfOuCnpj;
         this.tipo = tipo;
         this.id = proxOid++;
+        clientesCadastrados.add(this);
     }
 
     public Integer getId() {
