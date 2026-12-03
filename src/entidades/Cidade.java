@@ -26,7 +26,7 @@ public class Cidade {
 
     /*
     No construtor, eu tirei o modificador de acesso, porque a documentação exige que uma cidade
-    seja criada por meio de um Estado (estado.adicionarCidade(nome)). Assim, o construtor
+    se  ja criada por meio de um Estado (estado.adicionarCidade(nome)). Assim, o construtor
     só está visível nas classes pertencentes ao mesmo pacote.
      */
     Cidade(String nome, Estado estado) {

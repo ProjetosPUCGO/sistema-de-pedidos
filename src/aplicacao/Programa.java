@@ -1,11 +1,6 @@
 package aplicacao;
 
-import entidades.*;
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
-public class Principal {
+public class Programa {
     static void main(String[] args) {
 
     }

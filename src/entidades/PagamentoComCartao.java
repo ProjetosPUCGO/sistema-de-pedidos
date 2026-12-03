@@ -1,6 +1,6 @@
 package entidades;
 
-import exception.RegraDeNegocioException;
+import entidades.exception.RegraDeNegocioException;
 
 /*
 Conforme solicitado na documentação, a classe PagamentoComCartao é subclasse de Pagamento.
