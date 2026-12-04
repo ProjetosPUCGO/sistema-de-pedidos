@@ -29,7 +29,7 @@ public class Produto {
     private List<Categoria> categorias = new ArrayList<>();
 
     /*
-    O construtor foi criado recebendo os parâmetros nome, preco e a classe Categoria, pois seguindo a regra de domínio, um produto tem um ou mais produtos,
+    O construtor foi criado recebendo os parâmetros nome, preco e a classe Categoria, pois seguindo a regra de domínio, um produto tem um ou mais categorias,
     então obrigatoriamente é iniciado com uma categoria.
      */
 

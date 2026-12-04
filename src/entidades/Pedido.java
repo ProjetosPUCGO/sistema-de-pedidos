@@ -41,6 +41,10 @@ public class Pedido implements Imprimivel {
             throw new RegraDeNegocioException("O endereço de entrega não pertence ao cliente do pedido.");
         }
 
+        /*
+        O pedido só pode ser criado quando o cliente já possui pelo menos um telefone
+        e um endereço cadastrados.
+        */
         if (cliente.getTelefones().isEmpty()) {
             throw new RegraDeNegocioException("O cliente não pode ficar sem telefone.");
         }
@@ -77,15 +81,15 @@ public class Pedido implements Imprimivel {
     }
 
     /*
-    O pagamento é criado já apontando para o pedido (new PagamentoComCartao(pedido, 6))
-    e depois associado aqui. A verificação garante que os dois lados fiquem consistentes.
-     */
+    O pagamento é criado com uma referência ao pedido e depois associado por este método.
+    Verifico se ele não é nulo, se pertence a este pedido e se ainda não há outro pagamento associado.
+    */
     public void setPagamento(Pagamento pagamento) {
-        if (pagamento != null && this.pagamento != pagamento) {
-            throw new RegraDeNegocioException("Esse pedido já tem um pagamento.");
-        }
         if (pagamento == null) {
             throw new RegraDeNegocioException("O pagamento não pode ser nulo.");
+        }
+        if (this.pagamento != null && this.pagamento != pagamento) {
+            throw new RegraDeNegocioException("Esse pedido já tem um pagamento.");
         }
         if (pagamento.getPedido() != this) {
             throw new RegraDeNegocioException("O pagamento não pertence a este pedido.");
@@ -107,6 +111,11 @@ public class Pedido implements Imprimivel {
             throw new RegraDeNegocioException("O produto não pode ser nulo.");
         }
 
+        /*
+        Valido o produto, o desconto e a quantidade antes de procurar o item na lista.
+        Assim, as regras também são verificadas quando o produto já está no pedido.
+        Se ele já estiver presente, somo a quantidade ao item existente.
+        */
         if (desconto == null || desconto < 0 || desconto > produto.getPreco()) {
             throw new RegraDeNegocioException("O desconto deve estar entre zero e o preço do produto.");
         }
@@ -136,8 +145,10 @@ public class Pedido implements Imprimivel {
     para que Pedido não conheça a formatação das outras classes.
      */
 
-
-    // COMENTAR SOBRE ESSE NOVO METODO
+    /*
+    Antes de montar o resumo, verifico se o pedido possui pelo menos um item e um pagamento.
+    Depois, imprimo os dados do pedido, os itens, o pagamento com seu valor final e o endereço de entrega.
+    */
     @Override
     public String imprimir() {
 
