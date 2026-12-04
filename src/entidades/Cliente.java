@@ -29,6 +29,10 @@ public class Cliente {
 
     private static Integer proxOid = 1;
 
+    /*
+    Essa lista guarda os clientes já criados. Ela é compartilhada por todos os objetos
+    Cliente e é usada para verificar se o CPF/CNPJ já foi cadastrado.
+    */
     private static final List<Cliente> clientesCadastrados = new ArrayList<>();
 
     public Cliente(String nome, String email, String cpfOuCnpj, TipoCliente tipo) {
@@ -38,6 +42,11 @@ public class Cliente {
             throw new RegraDeNegocioException("O CPF/CNPJ não pode ser nulo ou em branco!");
         }
 
+        /*
+        Antes de concluir a criação do cliente, percorro os clientes já cadastrados
+        e verifico se algum deles possui o mesmo CPF/CNPJ. Se encontrar, lanço uma
+        RegraDeNegocioException para impedir a duplicidade.
+        */
         for (Cliente clientes : clientesCadastrados) {
             if (clientes.getCpfOuCnpj().equals(cpfOuCnpj)) {
                 throw new RegraDeNegocioException("Não pode haver o mesmo CPF ou CNPJ!");
@@ -50,6 +59,11 @@ public class Cliente {
         this.cpfOuCnpj = cpfOuCnpj;
         this.tipo = tipo;
         this.id = proxOid++;
+
+        /*
+        Depois que os dados são validados e o ID é atribuído, adiciono o cliente à lista.
+        Assim, o documento dele também será verificado nos próximos cadastros.
+        */
         clientesCadastrados.add(this);
     }
 
@@ -136,10 +150,11 @@ public class Cliente {
         return Collections.unmodifiableList(pedidos);
     }
 
-    /*
-    equals() e hashCode() pelo cpfOuCnpj, conforme o item 7 da Parte 1,
-    para que a regra de CPF/CNPJ único possa ser verificada com contains().
-     */
+
+        /*
+    equals() e hashCode() usam o CPF/CNPJ para identificar o cliente.
+    No construtor, a lista de clientes cadastrados é percorrida para rejeitar documentos repetidos.
+    */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

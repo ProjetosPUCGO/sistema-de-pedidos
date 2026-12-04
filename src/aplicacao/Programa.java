@@ -8,6 +8,11 @@ import exception.RegraDeNegocioException;
 import java.util.List;
 
 public class Programa {
+
+    /*
+    Percorro os pedidos e somo o valor final somente dos pagamentos que estão QUITADO.
+    O cálculo usa o método de Pagamento, que aplica a regra específica de cada modalidade.
+    */
     private static double calcularFaturamento(List<Pedido> pedidos) {
         double faturamento = 0.0;
 
